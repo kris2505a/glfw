@@ -39,7 +39,8 @@ target("GLFW")
             "src/glx_context.c",
             "src/egl_context.c",
             "src/osmesa_context.c",
-            "src/linux_joystick.c"
+            "src/linux_joystick.c",
+            "src/posix_poll.c"
         )
         add_syslinks("pthread", "m", "dl")
 
