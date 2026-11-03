@@ -26,8 +26,9 @@ target("GLFW")
 
     -- Linux (X11)
     if is_plat("linux") then
-        set_fpic(true)
+        set_fpmodels("pic")
         add_defines("_GLFW_X11")
+
         add_files(
             "src/x11_init.c",
             "src/x11_monitor.c",
@@ -42,12 +43,14 @@ target("GLFW")
             "src/linux_joystick.c",
             "src/posix_poll.c"
         )
+
         add_syslinks("pthread", "m", "dl")
 
     -- macOS (Cocoa)
     elseif is_plat("macosx") then
-        set_fpic(true)
+        set_fpmodels("pic")
         add_defines("_GLFW_COCOA")
+
         add_files(
             "src/cocoa_init.m",
             "src/cocoa_monitor.m",
@@ -60,11 +63,21 @@ target("GLFW")
             "src/osmesa_context.c",
             "src/egl_context.c"
         )
-        add_frameworks("Cocoa", "IOKit", "CoreFoundation", "CoreVideo")
+
+        add_frameworks(
+            "Cocoa",
+            "IOKit",
+            "CoreFoundation",
+            "CoreVideo"
+        )
 
     -- Windows (Win32)
     elseif is_plat("windows") then
-        add_defines("_GLFW_WIN32", "_CRT_SECURE_NO_WARNINGS")
+        add_defines(
+            "_GLFW_WIN32",
+            "_CRT_SECURE_NO_WARNINGS"
+        )
+
         add_files(
             "src/win32_init.c",
             "src/win32_joystick.c",
@@ -77,7 +90,12 @@ target("GLFW")
             "src/egl_context.c",
             "src/osmesa_context.c"
         )
-        add_syslinks("gdi32", "user32", "shell32")
+
+        add_syslinks(
+            "gdi32",
+            "user32",
+            "shell32"
+        )
     end
 
     -- Address Sanitizer configuration if mode is set to debug
