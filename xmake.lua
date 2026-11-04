@@ -4,7 +4,7 @@ target("GLFW")
     set_warnings("none")
 
     -- Include directories
-    add_includedirs("include", "src", {public = false})
+    add_includedirs("include", "src", {public = true})
 
     -- Shared base source files
     add_files(
@@ -27,7 +27,11 @@ target("GLFW")
     -- Linux (X11)
     if is_plat("linux") then
         set_fpmodels("pic")
-        add_defines("_GLFW_X11")
+        add_defines(
+          "_GLFW_X11",
+          "_POSIX_C_SOURCE=200809L"
+        )
+
 
         add_files(
             "src/x11_init.c",
