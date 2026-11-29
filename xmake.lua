@@ -48,7 +48,16 @@ target("GLFW")
             "src/posix_poll.c"
         )
 
-        add_syslinks("pthread", "m", "dl")
+        add_syslinks(
+            "pthread",
+            "m",
+            "dl",
+            "X11",
+            "Xcursor",
+            "Xrandr",
+            "Xinerama",
+            "Xi"
+        )
 
     -- macOS (Cocoa)
     elseif is_plat("macosx") then
